@@ -1,0 +1,11 @@
+{
+  "name": "JARVIS Mobile Edition",
+  "short_name": "JARVIS",
+  "description": "JARVIS Iron Man inspired AI assistant interface",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020914",
+  "theme_color": "#020914"
+}

@@ -1,0 +1,18 @@
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+node_modules/
+.wrangler/
+.env
+.env.*
+!.env.example
+
+*.log
+
+# Keep local backups out of GitHub
+backups/
+*.bak
+
+# Exclude backup files
+*.backup

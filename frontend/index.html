@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020914">
+  <meta name="description" content="JARVIS Mobile AI Assistant">
+  <title>J.A.R.V.I.S. | Mobile Edition</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">J</div>
+        <div>
+          <h1>J.A.R.V.I.S.</h1>
+          <span>MOBILE INTELLIGENCE SYSTEM</span>
+        </div>
+      </div>
+      <div class="connection">
+        <span class="status-dot"></span>
+        <span id="system-status">SYSTEM ONLINE</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="section-label">CENTRAL INTERFACE <span>01 / CORE</span></div>
+        <div class="reactor-wrap">
+          <div class="reactor-ring ring-outer"></div>
+          <div class="reactor-ring ring-middle"></div>
+          <div class="reactor-ring ring-inner"></div>
+          <div class="reactor-core">
+            <div class="core-symbol">J</div>
+          </div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+        </div>
+        <h2 id="hero-state">SYSTEM STANDBY</h2>
+        <p id="hero-message">At your service. Awaiting your command.</p>
+        <div class="system-time" id="clock">--:--:--</div>
+      </section>
+
+      <section class="quick-status">
+        <div class="status-card">
+          <span class="mini-label">AI CORE</span>
+          <strong class="cyan">READY</strong>
+        </div>
+        <div class="status-card">
+          <span class="mini-label">NETWORK</span>
+          <strong id="network-state">CHECKING</strong>
+        </div>
+        <div class="status-card">
+          <span class="mini-label">INTERFACE</span>
+          <strong class="cyan">ACTIVE</strong>
+        </div>
+      </section>
+
+      <section class="command-panel">
+        <div class="section-label">COMMAND INTERFACE <span>02 / INPUT</span></div>
+        <div class="command-row">
+          <input id="command-input" type="text"
+            placeholder="Enter a command for JARVIS..."
+            autocomplete="off">
+          <button id="send-button" class="send-button" aria-label="Send command">➤</button>
+        </div>
+        <button id="voice-button" class="voice-button">
+          <span class="voice-icon">◉</span>
+          <span id="voice-label">START VOICE COMMAND</span>
+        </button>
+        <p class="micro-note">Press to activate English voice recognition.</p>
+      </section>
+
+      <section class="chat-panel">
+        <div class="section-label">COMMUNICATION LOG <span>03 / CHAT</span></div>
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <div class="message jarvis-message">
+            <span class="message-author">JARVIS</span>
+            <p>Good day. JARVIS interface initialized. How may I assist you?</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="system-panel">
+        <div class="section-label">SYSTEM MONITOR <span>04 / STATUS</span></div>
+        <div class="monitor-grid">
+          <div><span>APPLICATION</span><strong>JARVIS PWA</strong></div>
+          <div><span>BUILD</span><strong>UI PREVIEW 01</strong></div>
+          <div><span>AI BACKEND</span><strong id="backend-status" class="pending">CHECKING...</strong></div>
+          <div><span>LOCAL STORAGE</span><strong id="storage-state">AVAILABLE</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>JUST A RATHER VERY INTELLIGENT SYSTEM</span>
+      <span>JARVIS MOBILE EDITION · 2026</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
