@@ -1,4 +1,4 @@
-const CACHE_NAME = "jarvis-pwa-ui-v2";
+const CACHE_NAME = "jarvis-pwa-ui-v3";
 
 const APP_FILES = [
   "./",

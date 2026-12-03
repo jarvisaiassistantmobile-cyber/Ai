@@ -49,6 +49,22 @@ function addMessage(author, message, type) {
 // JARVIS TEXT TO SPEECH
 // =====================================
 
+// Clean formatting artifacts for speech only. Keep chat display unchanged.
+function cleanSpeechText(message) {
+  return String(message)
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/(\*|_)(.*?)\1/g, "$2")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/^\s*\d+[.)]\s+/gm, "")
+    .replace(/[>#*_~]/g, " ")
+    .replace(/\b(?:as it is\s*[,;:]?\s*){2,}/gi, "as it is ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function speakText(message) {
   if (!("speechSynthesis" in window)) {
     console.warn("Speech Synthesis is not supported.");
@@ -59,7 +75,7 @@ function speakText(message) {
   if (recognition && isListening) recognition.stop();
   window.speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(message);
+  const utterance = new SpeechSynthesisUtterance(cleanSpeechText(message));
   utterance.lang = "te-IN";
   utterance.rate = 0.95;
   utterance.pitch = 1.0;
@@ -291,7 +307,7 @@ function speakWakeReply(message) {
   if (recognition && isListening) recognition.stop();
   window.speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(message);
+  const utterance = new SpeechSynthesisUtterance(cleanSpeechText(message));
   utterance.lang = "te-IN";
   utterance.rate = 0.95;
   utterance.pitch = 1.0;
