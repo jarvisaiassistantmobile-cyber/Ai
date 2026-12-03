@@ -52,6 +52,8 @@ function addMessage(author, message, type) {
 // Clean formatting artifacts for speech only. Keep chat display unchanged.
 function cleanSpeechText(message) {
   return String(message)
+    .replace(/\\\*/g, "")
+    .replace(/\\_/g, "")
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/(\*\*|__)(.*?)\1/g, "$2")
