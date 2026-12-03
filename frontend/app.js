@@ -28,7 +28,7 @@ updateNetwork();
 window.addEventListener("online", updateNetwork);
 window.addEventListener("offline", updateNetwork);
 
-function addMessage(author, message, type) {
+function addMessage(author, message, type, persist = true) {
   const wrapper = document.createElement("div");
   wrapper.className = `message ${type}`;
 
@@ -42,7 +42,36 @@ function addMessage(author, message, type) {
   wrapper.append(label, paragraph);
   chatLog.appendChild(wrapper);
   chatLog.scrollTop = chatLog.scrollHeight;
+
+  if (persist && window.JARVISConversation) {
+    try {
+      window.JARVISConversation.addMessage(author, message);
+    } catch (error) {
+      console.warn("JARVIS history save failed:", error);
+    }
+  }
 }
+
+function restoreConversationHistory() {
+  if (!window.JARVISConversation) return;
+
+  try {
+    const history = window.JARVISConversation.getHistory();
+
+    history.forEach((entry) => {
+      if (!entry || typeof entry.content !== "string") return;
+
+      const author = entry.role === "YOU" ? "YOU" : "JARVIS";
+      const type = author === "YOU" ? "user-message" : "jarvis-message";
+
+      addMessage(author, entry.content, type, false);
+    });
+  } catch (error) {
+    console.warn("JARVIS history restore failed:", error);
+  }
+}
+
+restoreConversationHistory();
 
 
 // =====================================
